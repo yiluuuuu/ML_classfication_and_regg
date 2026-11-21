@@ -3,6 +3,7 @@
 **Academic Coursework:** Machine Learning Assignment 1  
 **Student Name:** Yilkal Bewuketu  
 **Student ID:** GSR/2321/19  
+**Live Deployed App:** https://yilkal-bewuketu.streamlit.app/  
 **Problem Domain:** Supervised Multi-Class Classification  
 **Target Variable:** Iris Species (`setosa`, `versicolor`, `virginica`)  
 **Algorithm:** Decision Tree Classifier  

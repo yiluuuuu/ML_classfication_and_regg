@@ -4,7 +4,9 @@
 **Student ID:** GSR/2321/19  
 **Supervisor / Instructor:** Course Instructor  
 **Date:** Academic Year 2026  
-**Status:** Completed and Verified  
+**Status:** Completed, Verified, and Deployed  
+**Live Deployed Application:** https://yilkal-bewuketu.streamlit.app/  
+**GitHub Repository:** https://github.com/yiluuuuu/ML_classfication_and_regg  
 
 ---
 
@@ -106,7 +108,7 @@ To obtain a permanent, publicly shareable URL to submit to your instructor:
 2. Push to your GitHub account (e.g. `https://github.com/<your-username>/ml-assignment-1`).
 3. Connect your repository to **[Streamlit Community Cloud](https://share.streamlit.io/)** (Free):
    - Click **New app** -> Select your repo -> Set main file to `app.py` -> Click **Deploy**.
-   - Your live public submission link will be: `https://<your-username>-ml-assignment-1.streamlit.app`
+   - **Live Deployed Submission Link:** [https://yilkal-bewuketu.streamlit.app/](https://yilkal-bewuketu.streamlit.app/)
 
 ---
 

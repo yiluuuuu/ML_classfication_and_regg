@@ -3,6 +3,7 @@
 **Academic Coursework:** Machine Learning Assignment 1  
 **Student Name:** Yilkal Bewuketu  
 **Student ID:** GSR/2321/19  
+**Live Deployed App:** https://yilkal-bewuketu.streamlit.app/  
 **Problem Domain:** Supervised Continuous Regression  
 **Target Variable:** Final Mathematics Grade $G3$ ($0 - 20$ scale)  
 **Algorithm:** Ordinary Least Squares (OLS) Linear Regression  

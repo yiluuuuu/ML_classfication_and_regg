@@ -342,7 +342,7 @@ The fitted regression model and its preprocessing dictionary were serialized to 
 ### Production Deployment Architecture:
 1. **School Early-Warning System (EWS):** Can be integrated into a student information system (SIS) dashboard. At the start of the academic year, counselors enter background attributes to calculate risk scores.
 2. **Automated Triage:** Students with $\hat{G3} < 10.0$ are automatically flagged for supplemental tutoring and mentor pairing.
-3. *Honesty Note:* This project provides a verified offline serialized artifact and programmatic CLI inference function. Cloud deployment has not been executed.
+3. **Live Cloud Deployment:** The fitted linear regression model has been deployed to production on Streamlit Cloud: [https://yilkal-bewuketu.streamlit.app/](https://yilkal-bewuketu.streamlit.app/), serving as an interactive student early-warning triage calculator.
 
 ---
 

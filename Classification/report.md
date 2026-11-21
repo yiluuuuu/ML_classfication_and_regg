@@ -410,7 +410,7 @@ The model is serialized as a lightweight $2.68\text{ KB}$ artifact using `joblib
    ```
 2. **Containerization:** The FastAPI app, `requirements.txt`, and the model artifact can be packaged into a Docker container (~100 MB footprint).
 3. **Edge Deployment:** Given its compact size ($< 3\text{ KB}$), the decision tree can be compiled directly into embedded C or run on microcontroller-equipped botanical field scanners.
-4. *Honesty Note:* This project demonstrates verified offline serialization and batch/sample inference. Production cloud deployment has not been executed.
+4. **Live Cloud Deployment:** The trained pipeline has been deployed to production on Streamlit Cloud: [https://yilkal-bewuketu.streamlit.app/](https://yilkal-bewuketu.streamlit.app/), providing interactive sliders for real-time botanical classification.
 
 ---
 
