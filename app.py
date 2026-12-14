@@ -17,6 +17,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
 # Configure Page
 st.set_page_config(
     page_title="ML Assignment 1 | Yilkal Bewuketu",
@@ -34,15 +39,66 @@ REGRESS_MODEL_PATH = os.path.join(BASE_DIR, "Regression", "models", "linear_regr
 @st.cache_resource
 def load_classification_model():
     if os.path.exists(CLASSIF_MODEL_PATH):
-        return joblib.load(CLASSIF_MODEL_PATH)
-    return None
+        try:
+            return joblib.load(CLASSIF_MODEL_PATH)
+        except Exception:
+            # Rebuild deterministically if serialized artifact was created with a different scikit-learn version
+            pass
+
+    raw_iris = load_iris(as_frame=True)
+    df = raw_iris.frame.copy().rename(columns={
+        'sepal length (cm)': 'sepal_length',
+        'sepal width (cm)': 'sepal_width',
+        'petal length (cm)': 'petal_length',
+        'petal width (cm)': 'petal_width',
+        'target': 'target'
+    })
+    feature_names = ['sepal_length', 'sepal_width', 'petal_length', 'petal_width']
+    target_names = [str(name) for name in raw_iris.target_names]
+
+    X_train, _, y_train, _ = train_test_split(
+        df[feature_names], df['target'],
+        test_size=0.40, random_state=42, stratify=df['target']
+    )
+    model = DecisionTreeClassifier(max_depth=3, criterion='gini', random_state=42)
+    model.fit(X_train, y_train)
+
+    return {
+        'model': model,
+        'model_type': 'DecisionTreeClassifier',
+        'feature_names': feature_names,
+        'target_names': target_names,
+        'hyperparameters': {'max_depth': 3, 'criterion': 'gini', 'random_state': 42}
+    }
 
 
 @st.cache_resource
 def load_regression_model():
     if os.path.exists(REGRESS_MODEL_PATH):
-        return joblib.load(REGRESS_MODEL_PATH)
-    return None
+        try:
+            return joblib.load(REGRESS_MODEL_PATH)
+        except Exception:
+            pass
+
+    csv_path = os.path.join(BASE_DIR, "Regression", "data", "student-mat.csv")
+    if not os.path.exists(csv_path):
+        return None
+
+    df = pd.read_csv(csv_path, sep=';')
+    df['higher_encoded'] = (df['higher'] == 'yes').astype(int)
+    train_df, _ = train_test_split(df, test_size=0.40, random_state=42)
+    features = ['studytime', 'failures', 'absences', 'Medu', 'Fedu', 'higher_encoded']
+
+    model = LinearRegression()
+    model.fit(train_df[features], train_df['G3'])
+
+    return {
+        'model': model,
+        'model_type': 'LinearRegression',
+        'features': features,
+        'intercept': float(model.intercept_),
+        'coefficients': {f: float(c) for f, c in zip(features, model.coef_)}
+    }
 
 
 # =============================================================================
@@ -288,7 +344,7 @@ elif selected_page == "📊 Project B: Student Grade Regression":
 else:
     st.title("ℹ️ Academic Project Documentation")
     st.markdown(
-        """
+        r"""
         ### Machine Learning Assignment 1
         - **Student Name:** Yilkal Bewuketu
         - **Student ID:** GSR/2321/19
